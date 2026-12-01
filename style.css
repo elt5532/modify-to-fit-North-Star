@@ -399,3 +399,70 @@ body {
   font-weight: 700;
   margin-bottom: 12px;
 }
+/* REWARD EMAIL SIGNUP IN WIN MODAL */
+.reward-signup-box {
+  background: #FFFFFF;
+  border: 2px solid var(--peach-beige);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.reward-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--deep-teal);
+  margin-bottom: 4px;
+}
+
+.reward-desc {
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.reward-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reward-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--peach-beige);
+  border-radius: 10px;
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.reward-form input:focus {
+  border-color: var(--deep-teal);
+}
+
+.btn-claim {
+  background: var(--deep-teal);
+  color: #FFFFFF;
+  border: none;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: var(--font-main);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-claim:hover {
+  background: #355e56;
+}
+
+.reward-success {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--deep-teal);
+  padding: 6px 0;
+}
