@@ -84,13 +84,24 @@
 
     <button class="btn-reset" id="resetBtn">Restart Game</button>
 
-    <!-- Completion Win Modal -->
+<!-- Completion Win Modal -->
     <div class="modal-overlay" id="winModal">
       <div class="start-card">
         <div class="modal-icon">🏡❤️</div>
         <h2 class="modal-title">Every Pet Found a Match!</h2>
         <p class="modal-text" id="winStatsText">You matched all pets!</p>
         <div class="record-badge" id="newRecordBadge" style="display: none;">🏆 New Best Record!</div>
+
+        <!-- NEW: Free Pet Supplies Signup Box -->
+        <div class="reward-signup-box" id="rewardSignupBox">
+          <p class="reward-title">🎁 Claim Your Free Pet Supplies!</p>
+          <p class="reward-desc">Enter your email below and we'll send your free sample voucher.</p>
+          <form id="rewardForm" class="reward-form">
+            <input type="email" id="rewardEmailInput" placeholder="Enter your email..." required />
+            <button type="submit" class="btn-claim">Claim Reward</button>
+          </form>
+        </div>
+
         <button class="btn-reset" id="modalPlayAgainBtn">Play Again</button>
       </div>
     </div>
