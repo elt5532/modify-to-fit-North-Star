@@ -255,4 +255,28 @@ modalPlayAgainBtn.addEventListener('click', initGame);
 
 document.addEventListener('DOMContentLoaded', () => {
   openStartModal();
+
+  // Handle Free Pet Supplies Email Submission
+const rewardForm = document.getElementById('rewardForm');
+const rewardSignupBox = document.getElementById('rewardSignupBox');
+
+if (rewardForm) {
+  rewardForm.addEventListener('submit', (e) => {
+    e.preventDefault(); // Stops page from reloading
+    
+    const emailInput = document.getElementById('rewardEmailInput');
+    const playerEmail = emailInput.value.trim();
+
+    if (playerEmail) {
+      // TODO: Send playerEmail to your backend, Mailchimp, or Google Sheets here
+      console.log('Player claimed pet supplies with email:', playerEmail);
+
+      // Replace the form with a confirmation message
+      rewardSignupBox.innerHTML = `
+        <p class="reward-success">🎉 Woof & Meow! Check <strong>${playerEmail}</strong> for your free pet supplies voucher! 🐾</p>
+      `;
+    }
+  });
+}
+  
 });
