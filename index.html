@@ -17,7 +17,7 @@
       
       <!-- Instruction & UI Clarity Box -->
       <div class="instructions-box">
-        <p><strong>🎯 Goal:</strong> Find all matching pet & item pairs in as few flips as possible.</p>
+        <p><strong>🎯 Goal:</strong> Beat the clock to find all matching pairs and win free pet supplies!</p>
         <p><strong>🖱️ Controls:</strong> Click on any card to flip it over.</p>
       </div>
 
@@ -25,7 +25,7 @@
         <button class="start-diff-btn" data-level="easy">
           <div class="diff-info">
             <span class="diff-title">Easy (3x4)</span>
-            <span class="diff-desc">12 Cards • 6 Pairs</span>
+            <span class="diff-desc">12 Cards • 6 Pairs • 45s Limit</span>
           </div>
           <span class="diff-record" id="startRecordEasy">Best: --:--</span>
         </button>
@@ -33,7 +33,7 @@
         <button class="start-diff-btn" data-level="medium">
           <div class="diff-info">
             <span class="diff-title">Medium (4x4)</span>
-            <span class="diff-desc">16 Cards • 8 Pairs</span>
+            <span class="diff-desc">16 Cards • 8 Pairs • 60s Limit</span>
           </div>
           <span class="diff-record" id="startRecordMedium">Best: --:--</span>
         </button>
@@ -41,7 +41,7 @@
         <button class="start-diff-btn" data-level="hard">
           <div class="diff-info">
             <span class="diff-title">Hard (5x6)</span>
-            <span class="diff-desc">30 Cards • 15 Pairs</span>
+            <span class="diff-desc">30 Cards • 15 Pairs • 120s Limit</span>
           </div>
           <span class="diff-record" id="startRecordHard">Best: --:--</span>
         </button>
@@ -71,8 +71,8 @@
         <span class="stat-value" id="flips">0</span>
       </div>
       <div class="stat-item">
-        <span class="stat-label">Time</span>
-        <span class="stat-value" id="timer">00:00</span>
+        <span class="stat-label">Time Left</span>
+        <span class="stat-value" id="timer">00:45</span>
       </div>
       <div class="stat-item">
         <span class="stat-label">Best Record</span>
@@ -83,27 +83,51 @@
     <div class="game-board mode-easy" id="gameBoard" role="region" aria-label="Memory Game Board"></div>
 
     <button class="btn-reset" id="resetBtn">Restart Game</button>
- 
 
-<!-- Completion Win Modal -->
+    <!-- 1. WIN MODAL (Beat the Time -> Free Award) -->
     <div class="modal-overlay" id="winModal">
       <div class="start-card">
-        <div class="modal-icon">🏡❤️</div>
-        <h2 class="modal-title">Every Pet Found a Match!</h2>
-        <p class="modal-text" id="winStatsText">You matched all pets!</p>
-        <div class="record-badge" id="newRecordBadge" style="display: none;">🏆 New Best Record!</div>
+        <div class="modal-icon">🏆🐾</div>
+        <h2 class="modal-title">You Beat the Clock!</h2>
+        <p class="modal-text" id="winStatsText">You matched all pets in time!</p>
+        <div class="record-badge" id="newRecordBadge" style="display: none;">⚡ New Best Record!</div>
 
-        <!-- NEW: Free Pet Supplies Signup Box -->
+        <!-- Free Pet Supplies Award Signup -->
         <div class="reward-signup-box" id="rewardSignupBox">
-          <p class="reward-title">🎁 Claim Your Free Pet Supplies!</p>
+          <p class="reward-title">🎁 Claim Your Free Pet Supplies Award!</p>
           <p class="reward-desc">Enter your email below and we'll send your free sample voucher.</p>
           <form id="rewardForm" class="reward-form">
             <input type="email" id="rewardEmailInput" placeholder="Enter your email..." required />
-            <button type="submit" class="btn-claim">Claim Reward</button>
+            <button type="submit" class="btn-claim">Claim Free Award</button>
           </form>
         </div>
 
-        <button class="btn-reset" id="modalPlayAgainBtn">Play Again</button>
+        <div class="win-buttons">
+          <button class="btn-reset" id="modalPlayAgainBtn">Play Again</button>
+          <button class="btn-home" id="modalHomeBtn">Back Home</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. LOSE / TIME'S UP MODAL (Play Again or Pet Adoption) -->
+    <div class="modal-overlay" id="loseModal">
+      <div class="start-card">
+        <div class="modal-icon">⏰🐶</div>
+        <h2 class="modal-title">Time's Up!</h2>
+        <p class="modal-text">You ran out of time to claim the free supplies award—try again or meet our adoptable pets!</p>
+
+        <!-- Pet Adoption Link / Signup Box -->
+        <div class="adopt-box">
+          <p class="adopt-title">🏡 Looking for a Forever Friend?</p>
+          <p class="adopt-desc">Sign up to meet local shelter pets waiting for adoption!</p>
+          <!-- Replace '#' with your actual pet adoption page URL -->
+          <a href="#pet-adoption" id="adoptLinkBtn" class="btn-adopt">Sign Up for Pet Adoption</a>
+        </div>
+
+        <div class="win-buttons">
+          <button class="btn-reset" id="losePlayAgainBtn">Play Again</button>
+          <button class="btn-home" id="loseHomeBtn">Back Home</button>
+        </div>
       </div>
     </div>
   </div>
