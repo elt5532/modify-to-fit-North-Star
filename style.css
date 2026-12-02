@@ -71,6 +71,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  text-align: center;
 }
 
 .modal-icon { 
@@ -262,6 +263,16 @@ body {
   color: var(--coral-orange);
 }
 
+.stat-value.time-warning {
+  color: var(--error-red);
+  animation: pulseWarning 0.8s infinite alternate;
+}
+
+@keyframes pulseWarning {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
 .game-board {
   display: grid;
   margin-bottom: 16px;
@@ -372,7 +383,7 @@ body {
   background: var(--goldenrod);
   color: var(--charcoal);
   border: none;
-  padding: 12px 28px;
+  padding: 12px 24px;
   font-size: 0.95rem;
   font-weight: 700;
   font-family: var(--font-main);
@@ -399,7 +410,36 @@ body {
   font-weight: 700;
   margin-bottom: 12px;
 }
-/* REWARD EMAIL SIGNUP IN WIN MODAL */
+
+/* WIN & LOSE MODAL SHARED BUTTON ROW */
+.win-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  width: 100%;
+}
+
+.btn-home {
+  background: var(--bg-comfort-outer);
+  color: var(--charcoal);
+  border: 2px solid var(--peach-beige);
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: var(--font-main);
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-home:hover, .btn-home:focus {
+  background: var(--bg-comfort-subtle);
+  border-color: var(--goldenrod);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* WIN MODAL: FREE PET SUPPLIES SIGNUP */
 .reward-signup-box {
   background: #FFFFFF;
   border: 2px solid var(--peach-beige);
@@ -465,4 +505,47 @@ body {
   font-weight: 600;
   color: var(--deep-teal);
   padding: 6px 0;
+}
+
+/* LOSE MODAL: PET ADOPTION BOX */
+.adopt-box {
+  background: #FFFFFF;
+  border: 2px solid var(--sage-green);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.adopt-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--deep-teal);
+  margin-bottom: 4px;
+}
+
+.adopt-desc {
+  font-size: 0.82rem;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.btn-adopt {
+  display: inline-block;
+  width: 100%;
+  background: var(--coral-orange);
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 11px 16px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-family: var(--font-main);
+  border-radius: 12px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-adopt:hover {
+  background: #e0633f;
+  transform: translateY(-2px);
 }
