@@ -26,9 +26,9 @@ const itemsPool = [
 ];
 
 const difficultyConfigs = {
-  easy: { name: 'Easy 3x4', pairs: 6 },
-  medium: { name: 'Medium 4x4', pairs: 8 },
-  hard: { name: 'Hard 5x6', pairs: 15 }
+  easy: { name: 'Easy 3x4', pairs: 6, timeLimit: 45 },
+  medium: { name: 'Medium 4x4', pairs: 8, timeLimit: 60 },
+  hard: { name: 'Hard 5x6', pairs: 15, timeLimit: 120 }
 };
 
 // DOM Elements
@@ -42,13 +42,20 @@ const currentLevelLabel = document.getElementById('currentLevelLabel');
 
 const startModal = document.getElementById('startModal');
 const winModal = document.getElementById('winModal');
+const loseModal = document.getElementById('loseModal');
 const winStatsText = document.getElementById('winStatsText');
 const newRecordBadge = document.getElementById('newRecordBadge');
 
 const resetBtn = document.getElementById('resetBtn');
 const changeDiffBtn = document.getElementById('changeDiffBtn');
 const modalPlayAgainBtn = document.getElementById('modalPlayAgainBtn');
+const modalHomeBtn = document.getElementById('modalHomeBtn');
+const losePlayAgainBtn = document.getElementById('losePlayAgainBtn');
+const loseHomeBtn = document.getElementById('loseHomeBtn');
 const startDiffButtons = document.querySelectorAll('.start-diff-btn');
+
+const rewardForm = document.getElementById('rewardForm');
+const rewardSignupBox = document.getElementById('rewardSignupBox');
 
 // Game State
 let currentDifficulty = 'easy';
@@ -59,9 +66,10 @@ let lockBoard = false;
 let matchesCount = 0;
 let flipsCount = 0;
 
-// Timer State
+// Timer State (Countdown)
 let timerInterval = null;
-let startTime = null;
+let timeLimit = 45;
+let remainingSeconds = 45;
 let elapsedSeconds = 0;
 let isTimerRunning = false;
 let finalTimeFormatted = '00:00';
@@ -97,12 +105,20 @@ function updateRecordsUI() {
 function startTimer() {
   if (isTimerRunning) return;
   isTimerRunning = true;
-  startTime = Date.now();
 
   timerInterval = setInterval(() => {
-    elapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
-    finalTimeFormatted = formatTime(elapsedSeconds);
-    timerDisplay.textContent = finalTimeFormatted;
+    remainingSeconds--;
+    elapsedSeconds++;
+    timerDisplay.textContent = formatTime(remainingSeconds);
+
+    if (remainingSeconds <= 10) {
+      timerDisplay.classList.add('time-warning');
+    }
+
+    if (remainingSeconds <= 0) {
+      stopTimer();
+      handleLose();
+    }
   }, 1000);
 }
 
@@ -116,9 +132,13 @@ function stopTimer() {
 
 function resetTimer() {
   stopTimer();
+  const config = difficultyConfigs[currentDifficulty];
+  timeLimit = config.timeLimit;
+  remainingSeconds = timeLimit;
   elapsedSeconds = 0;
   finalTimeFormatted = '00:00';
-  timerDisplay.textContent = '00:00';
+  timerDisplay.textContent = formatTime(remainingSeconds);
+  timerDisplay.classList.remove('time-warning');
 }
 
 function openStartModal() {
@@ -128,19 +148,20 @@ function openStartModal() {
 }
 
 function initGame() {
+  const config = difficultyConfigs[currentDifficulty];
+  targetMatches = config.pairs;
+  currentLevelLabel.textContent = config.name;
+
   resetTimer();
   startModal.classList.remove('active');
   winModal.classList.remove('active');
+  loseModal.classList.remove('active');
   newRecordBadge.style.display = 'none';
 
   firstCard = null;
   lockBoard = false;
   matchesCount = 0;
   flipsCount = 0;
-
-  const config = difficultyConfigs[currentDifficulty];
-  targetMatches = config.pairs;
-  currentLevelLabel.textContent = config.name;
 
   matchesDisplay.textContent = `0 / ${targetMatches}`;
   flipsDisplay.textContent = '0';
@@ -154,7 +175,7 @@ function initGame() {
   cardsDeck = [...selectedItems, ...selectedItems].sort(() => 0.5 - Math.random());
 
   gameBoard.innerHTML = '';
-  cardsDeck.forEach((item, index) => {
+  cardsDeck.forEach((item) => {
     const card = document.createElement('div');
     card.classList.add('card');
     card.dataset.name = item.name;
@@ -222,6 +243,7 @@ function checkMatch(secondCard) {
 }
 
 function handleWin() {
+  finalTimeFormatted = formatTime(elapsedSeconds);
   const previousRecord = getBestRecord(currentDifficulty);
   let isNewRecord = false;
 
@@ -231,10 +253,15 @@ function handleWin() {
     updateRecordsUI();
   }
 
-  winStatsText.textContent = `Completed in ${finalTimeFormatted} with ${flipsCount} flips!`;
+  winStatsText.textContent = `Completed in ${finalTimeFormatted} (${remainingSeconds}s left) with ${flipsCount} flips!`;
   newRecordBadge.style.display = isNewRecord ? 'inline-block' : 'none';
 
   setTimeout(() => winModal.classList.add('active'), 400);
+}
+
+function handleLose() {
+  lockBoard = true;
+  setTimeout(() => loseModal.classList.add('active'), 300);
 }
 
 function resetTurn() {
@@ -253,17 +280,22 @@ changeDiffBtn.addEventListener('click', openStartModal);
 resetBtn.addEventListener('click', initGame);
 modalPlayAgainBtn.addEventListener('click', initGame);
 
-document.addEventListener('DOMContentLoaded', () => {
+modalHomeBtn.addEventListener('click', () => {
+  winModal.classList.remove('active');
   openStartModal();
+});
 
-  // Handle Free Pet Supplies Email Submission
-const rewardForm = document.getElementById('rewardForm');
-const rewardSignupBox = document.getElementById('rewardSignupBox');
+losePlayAgainBtn.addEventListener('click', initGame);
 
+loseHomeBtn.addEventListener('click', () => {
+  loseModal.classList.remove('active');
+  openStartModal();
+});
+
+// Handle Free Pet Supplies Email Submission
 if (rewardForm) {
   rewardForm.addEventListener('submit', (e) => {
-    e.preventDefault(); // Stops page from reloading
-    
+    e.preventDefault();
     const emailInput = document.getElementById('rewardEmailInput');
     const playerEmail = emailInput.value.trim();
 
@@ -271,12 +303,13 @@ if (rewardForm) {
       // TODO: Send playerEmail to your backend, Mailchimp, or Google Sheets here
       console.log('Player claimed pet supplies with email:', playerEmail);
 
-      // Replace the form with a confirmation message
       rewardSignupBox.innerHTML = `
         <p class="reward-success">🎉 Woof & Meow! Check <strong>${playerEmail}</strong> for your free pet supplies voucher! 🐾</p>
       `;
     }
   });
 }
-  
+
+document.addEventListener('DOMContentLoaded', () => {
+  openStartModal();
 });
